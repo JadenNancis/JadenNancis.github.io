@@ -1,16 +1,328 @@
 ---
+import { Image } from 'astro:assets';
+import heroBg from '../assets/hero-bg.png';
+import '../styles/global.css';
+
+const projects = [
+  {
+    title: "With Megan",
+    category: "Community Portals",
+    description: "Dual community initiative portals (Back to School & Market Day) serving event registration, resource allocation, and hamper distribution tracking. Single deployment with domain routing.",
+    tags: ["Next.js 15-16", "TypeScript", "Drizzle ORM", "Neon Postgres", "Vercel"],
+    badge: "Production System",
+    link: "https://github.com/JadenNancis/withmegan.com"
+  },
+  {
+    title: "THA Venues",
+    category: "GovTech Platform",
+    description: "Community & sporting facility booking platform for Tobago House of Assembly. Live availability checking, online booking requests, and admin moderation queue.",
+    tags: ["Next.js App Router", "Tailwind CSS v4", "Drizzle ORM", "SQLite", "Zod"],
+    badge: "Pilot System",
+    link: "https://github.com/JadenNancis/tha-venues"
+  },
+  {
+    title: "OpenWispr",
+    category: "Mobile & Desktop Apps",
+    description: "On-device voice dictation app with deterministic transcript cleanup, optional LLM polish, and auto-insert into focused fields. Cross-platform (Android & macOS).",
+    tags: ["React Native", "SwiftUI", "whisper.cpp", "llama.cpp", "Jetpack Compose"],
+    badge: "Cross-Platform",
+    link: "https://github.com/JadenNancis/openWispr"
+  }
+];
+
+const capabilityGroups = [
+  {
+    category: "Frontend & Interface Systems",
+    icon: "M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4",
+    skills: ["Astro", "TypeScript", "React", "Tailwind CSS v4", "Next.js", "Design Systems", "Web Performance", "WCAG Accessibility"]
+  },
+  {
+    category: "Backend & Distributed Architecture",
+    icon: "M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01",
+    skills: ["Node.js", "REST & GraphQL APIs", "PostgreSQL", "Redis", "Microservices", "Event-Driven Queues", "Data Modeling"]
+  },
+  {
+    category: "Cloud, Infrastructure & Delivery",
+    icon: "M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10",
+    skills: ["Docker / Containers", "CI/CD Workflows", "Vercel / Cloudflare", "AWS", "Infrastructure as Code", "Observability & Sentry"]
+  },
+  {
+    category: "Engineering Leadership & Strategy",
+    icon: "M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z",
+    skills: ["Technical Architecture", "Cross-Functional Mentorship", "Public Sector Compliance", "Threat Modeling", "Code Review Rigor"]
+  }
+];
 ---
 
-<html lang="en">
+<html lang="en" class="scroll-smooth bg-slate-950 text-slate-100 antialiased selection:bg-emerald-400 selection:text-slate-950">
 	<head>
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<meta name="description" content="Principal Software Engineer & Solutions Architect portfolio. Building mission-critical enterprise systems, resilient cloud platforms, and crisp digital experiences." />
+		<title>Software Engineer & Architect Portfolio</title>
 	</head>
-	<body>
-		<h1>Astro</h1>
+	<body class="min-h-screen bg-slate-950 text-slate-200">
+		<!-- Site Navigation -->
+		<header class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-slate-950/80 border-b border-slate-800/80">
+			<div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+				<a href="#" class="font-bold tracking-tight text-slate-100 text-lg flex items-center gap-2 group">
+					<span class="w-2.5 h-2.5 rounded-full bg-emerald-400 group-hover:shadow-[0_0_12px_rgba(52,211,153,0.8)] transition-all"></span>
+					<span>engineer<span class="text-emerald-400">.portfolio</span></span>
+				</a>
+				<nav class="flex items-center gap-6 sm:gap-8 text-sm font-medium text-slate-400">
+					<a href="#projects" class="hover:text-emerald-400 transition-colors">Projects</a>
+					<a href="#capabilities" class="hover:text-emerald-400 transition-colors">Capabilities</a>
+					<a href="#contact" class="hover:text-emerald-400 transition-colors">Contact</a>
+					<a href="#contact" class="hidden sm:inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/25 text-xs font-semibold hover:bg-emerald-400 hover:text-slate-950 transition-all duration-200">
+						Get in touch
+					</a>
+				</nav>
+			</div>
+		</header>
+
+		<main>
+			<!-- Hero Section -->
+			<section class="relative min-h-[92vh] flex items-center overflow-hidden pt-24 pb-16">
+				<!-- Full-bleed background image with subtle styling -->
+				<div class="absolute inset-0 z-0 pointer-events-none select-none">
+					<Image 
+						src={heroBg} 
+						alt="Subtle geometric tech background with emerald glow" 
+						class="w-full h-full object-cover object-bottom opacity-40 brightness-90 contrast-125"
+						priority
+					/>
+					<!-- Subtle top and edge vignettes so content remains crisp and readable -->
+					<div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-slate-950/80"></div>
+					<div class="absolute inset-0 bg-gradient-to-r from-transparent via-slate-950/20 to-slate-950/90"></div>
+				</div>
+
+				<!-- Hero Content: Cleanly positioned in the upper/right dark space, avoiding bottom-left emerald geometric glow -->
+				<div class="relative z-10 max-w-7xl mx-auto px-6 w-full py-8 lg:py-16">
+					<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+						<!-- Spacer to leave bottom-left glow completely free on large viewports -->
+						<div class="hidden lg:block lg:col-span-5 pointer-events-none min-h-[280px]"></div>
+
+						<!-- Content Container in the Right/Upper Section -->
+						<div class="lg:col-span-7 flex flex-col justify-center items-start lg:pl-6 space-y-6">
+							<!-- Status Pill -->
+							<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-emerald-400/30 backdrop-blur-md shadow-sm">
+								<span class="relative flex h-2 w-2">
+									<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+									<span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+								</span>
+								<span class="text-xs font-medium text-emerald-400 tracking-wide uppercase">Available for select enterprise & contract initiatives</span>
+							</div>
+
+							<!-- Headline -->
+							<h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-100 leading-[1.12]">
+								Architecting resilient digital platforms with <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-emerald-300 to-teal-200">precision & impact.</span>
+							</h1>
+
+							<!-- Bio -->
+							<p class="text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed">
+								Senior software engineer and solutions architect specializing in high-throughput enterprise systems, modern web platforms, developer tooling, and mission-critical public sector applications. Focused on reliability, speed, and clean operational architecture.
+							</p>
+
+							<!-- Action Buttons -->
+							<div class="flex flex-wrap items-center gap-4 pt-2 w-full sm:w-auto">
+								<a href="#projects" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-400 text-slate-950 font-semibold text-sm hover:bg-emerald-300 hover:shadow-[0_0_24px_rgba(52,211,153,0.4)] transition-all duration-200">
+									<span>Explore Featured Projects</span>
+									<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+									</svg>
+								</a>
+								<a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900/90 text-slate-200 border border-slate-700/80 font-semibold text-sm hover:border-emerald-400/60 hover:text-emerald-400 transition-all duration-200 backdrop-blur-md">
+									<span>Connect & Discuss</span>
+									<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+									</svg>
+								</a>
+							</div>
+
+							<!-- Quick Stat Badges -->
+							<div class="grid grid-cols-3 gap-6 pt-6 border-t border-slate-800/80 w-full max-w-xl text-left">
+								<div>
+									<div class="text-2xl font-bold text-slate-100">10+</div>
+									<div class="text-xs text-slate-400 uppercase tracking-wider font-medium">Years Experience</div>
+								</div>
+								<div>
+									<div class="text-2xl font-bold text-slate-100">99.99%</div>
+									<div class="text-xs text-slate-400 uppercase tracking-wider font-medium">Uptime Mindset</div>
+								</div>
+								<div>
+									<div class="text-2xl font-bold text-emerald-400">40M+</div>
+									<div class="text-xs text-slate-400 uppercase tracking-wider font-medium">Users Served</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<!-- Featured Projects Section -->
+			<section id="projects" class="py-24 relative border-t border-slate-800/80 bg-slate-950">
+				<div class="max-w-7xl mx-auto px-6">
+					<div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+						<div>
+							<div class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-2">
+								<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+								Selected Work
+							</div>
+							<h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-100">Featured Engineering Projects</h2>
+						</div>
+						<p class="text-slate-400 text-sm max-w-md mt-3 md:mt-0">
+							High-impact architectures engineered for durability, data integrity, and intuitive user experiences.
+						</p>
+					</div>
+
+					<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+						{projects.map((project) => (
+							<article class="group relative rounded-2xl bg-slate-900/60 border border-slate-800/90 p-8 hover:border-emerald-400/40 hover:bg-slate-900/80 hover:shadow-[0_0_30px_rgba(52,211,153,0.06)] transition-all duration-300 flex flex-col justify-between">
+								<div>
+									<div class="flex items-center justify-between mb-4">
+										<span class="text-xs font-semibold tracking-wide uppercase text-slate-400">
+											{project.category}
+										</span>
+										<span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20">
+											{project.badge}
+										</span>
+									</div>
+
+									<h3 class="text-xl sm:text-2xl font-semibold text-slate-100 group-hover:text-emerald-400 transition-colors mb-3">
+										{project.title}
+									</h3>
+
+									<p class="text-slate-300 text-sm leading-relaxed mb-6">
+										{project.description}
+									</p>
+								</div>
+
+								<div>
+									<div class="flex flex-wrap gap-2 mb-6">
+										{project.tags.map((tag) => (
+											<span class="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-800/70 text-slate-300 border border-slate-700/50">
+												{tag}
+											</span>
+										))}
+									</div>
+
+									<div class="pt-4 border-t border-slate-800/70 flex items-center justify-between">
+										<span class="text-xs font-medium text-slate-400 group-hover:text-slate-200 transition-colors">
+											View Case Study & Specs
+										</span>
+										<div class="w-8 h-8 rounded-full bg-slate-800 flex items-center justify-center text-slate-300 group-hover:bg-emerald-400 group-hover:text-slate-950 transition-all duration-200">
+											<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+												<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+											</svg>
+										</div>
+									</div>
+								</div>
+							</article>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<!-- Capabilities & Tech Stack Section -->
+			<section id="capabilities" class="py-24 relative border-t border-slate-800/80 bg-slate-950/60">
+				<div class="max-w-7xl mx-auto px-6">
+					<div class="text-center max-w-2xl mx-auto mb-16">
+						<div class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-2">
+							<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+							Technical Capabilities
+						</div>
+						<h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-100">Modern Architecture & Tooling</h2>
+						<p class="text-slate-400 text-sm mt-3">
+							End-to-end capabilities spanning frontend experience, backend data resilience, and automated cloud workflows.
+						</p>
+					</div>
+
+					<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+						{capabilityGroups.map((group) => (
+							<div class="rounded-2xl bg-slate-900/40 border border-slate-800/80 p-6 flex flex-col justify-between hover:border-emerald-400/30 transition-all duration-200">
+								<div>
+									<div class="w-10 h-10 rounded-xl bg-emerald-400/10 border border-emerald-400/20 text-emerald-400 flex items-center justify-center mb-5">
+										<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+											<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={group.icon} />
+										</svg>
+									</div>
+									<h3 class="text-base font-semibold text-slate-100 mb-4">{group.category}</h3>
+									<ul class="space-y-2">
+										{group.skills.map((skill) => (
+											<li class="flex items-center gap-2 text-xs text-slate-300">
+												<span class="w-1.5 h-1.5 rounded-full bg-emerald-400/70"></span>
+												<span>{skill}</span>
+											</li>
+										))}
+									</ul>
+								</div>
+							</div>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<!-- Contact & Links Section -->
+			<section id="contact" class="py-24 relative border-t border-slate-800/80 bg-slate-950">
+				<div class="max-w-4xl mx-auto px-6">
+					<div class="rounded-3xl bg-gradient-to-b from-slate-900/90 to-slate-900/40 border border-slate-800 p-8 sm:p-12 relative overflow-hidden">
+						<!-- Glow backdrop accent -->
+						<div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-emerald-400/10 blur-3xl pointer-events-none"></div>
+
+						<div class="relative z-10 text-center max-w-xl mx-auto">
+							<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20 text-xs font-semibold mb-4">
+								Get in Touch
+							</div>
+							<h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-100 mb-4">Let's build something exceptional together.</h2>
+							<p class="text-slate-300 text-sm leading-relaxed mb-8">
+								Whether you're looking for an enterprise architecture audit, senior contract engineering, or high-scale platform design, my inbox is open.
+							</p>
+
+							<div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+								<a href="mailto:hello@example.com" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-400 text-slate-950 font-semibold text-sm hover:bg-emerald-300 hover:shadow-[0_0_20px_rgba(52,211,153,0.3)] transition-all duration-200">
+									<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+									</svg>
+									<span>Initiate Conversation</span>
+								</a>
+								<a href="https://github.com" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-800/80 text-slate-200 border border-slate-700/80 font-semibold text-sm hover:text-emerald-400 hover:border-emerald-400/40 transition-all duration-200">
+									<span>View GitHub</span>
+									<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+										<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+									</svg>
+								</a>
+							</div>
+
+							<!-- Quick Reference Links -->
+							<div class="flex items-center justify-center gap-6 pt-6 border-t border-slate-800/80 text-xs text-slate-400">
+								<a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">LinkedIn</a>
+								<span class="text-slate-700">•</span>
+								<a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">GitHub</a>
+								<span class="text-slate-700">•</span>
+								<a href="https://x.com" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition-colors">Twitter / X</a>
+								<span class="text-slate-700">•</span>
+								<a href="mailto:hello@example.com" class="hover:text-emerald-400 transition-colors">Email</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<!-- Footer -->
+		<footer class="py-8 border-t border-slate-900 bg-slate-950 text-center text-xs text-slate-500">
+			<div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+				<p>© {new Date().getFullYear()} Software Engineer & Solutions Architect. All rights reserved.</p>
+				<p class="flex items-center gap-1.5">
+					<span>Crafted with</span>
+					<span class="text-emerald-400">Astro</span>
+					<span>&</span>
+					<span class="text-emerald-400">Tailwind CSS</span>
+				</p>
+			</div>
+		</footer>
 	</body>
 </html>
