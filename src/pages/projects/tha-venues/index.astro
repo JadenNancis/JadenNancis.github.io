@@ -1,0 +1,407 @@
+---
+import { Image } from "astro:assets";
+import "../styles/global.css";
+
+const project = {
+  title: "THA Venues",
+  category: "GovTech Platform",
+  description:
+    "Community & sporting facility booking platform for Tobago House of Assembly. Live availability checking, online booking requests, and admin moderation queue.",
+  tags: [
+    "Next.js App Router",
+    "Tailwind CSS v4",
+    "Drizzle ORM",
+    "SQLite",
+    "Zod",
+  ],
+  badge: "Pilot System",
+  link: "https://github.com/JadenNancis/tha-venues",
+};
+
+const features = [
+  {
+    icon: "M12 6v6h4.584l2.957-2.957L17.07 7.07A6 6 0 006 17.07z",
+    title: "Live Availability Engine",
+    desc: "Real-time venue status tracking with instant availability checks for users and administrators."
+  },
+  {
+    icon: "M22 4H2a2 2 0 00-2 2v12a2 2 0 002 2h2a6 6 0 016-6h8a6 6 0 016 6h2a2 2 0 002-2V6a2 2 0 00-2-2zm-4.57-1.57L19.5 2.93",
+    title: "Online Booking Requests",
+    desc: "Streamlined booking submission workflow with form validation and calendar integration."
+  },
+  {
+    icon: "M9 12h6m-6 4h6m-6 4h6a2 2 0 002-2 2 2 0 00-2-2H9z",
+    title: "Admin Moderation Queue",
+    desc: "Centralized request management with approval workflows and status tracking for venue owners."
+  }
+];
+
+const outcomes = [
+  { label: "User Experience", value: "Streamlined booking process", color: "emerald" },
+  { label: "Data Integrity", value: "Full validation with Zod schemas", color: "emerald" },
+  { label: "Public Sector Compliance", value: "Governed workflows for THA", color: "emerald" },
+  { label: "Performance", value: "Fast serverless deployment", color: "emerald" }
+];
+
+---
+
+<html lang="en" class="scroll-smooth bg-slate-950 text-slate-100 antialiased">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={`THA Venues - ${project.category}: Facility booking platform for Tobago House of Assembly with real-time availability.`} />
+    <title>${project.title} | THA GovTech Platform</title>
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-200">
+
+    <!-- Navigation -->
+    <header class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-slate-950/80 border-b border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <a href="/" class="font-bold tracking-tight text-slate-100 text-lg flex items-center gap-2 group">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 group-hover:shadow-[0_0_12px_rgba(52,211,153,0.8)] transition-all"></span>
+          <span>Jaden Nancis</span>
+        </a>
+        <nav class="flex items-center gap-6 sm:gap-8 text-sm font-medium text-slate-400">
+          <a href="/" class="hover:text-emerald-400 transition-colors">Home</a>
+          <a href="#details" class="hover:text-emerald-400 transition-colors">Case Study</a>
+          <a href="#stack" class="hover:text-emerald-400 transition-colors">Stack</a>
+          <a href=${project.link} target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/25 text-xs font-semibold hover:bg-emerald-400 hover:text-slate-950 transition-all duration-200">
+            View on GitHub
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Project Hero -->
+    <section class="relative min-h-[85vh] flex items-center overflow-hidden pt-32 pb-16">
+      <div class="max-w-7xl mx-auto px-6 w-full py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+          <!-- Left: Project Info -->
+          <div class="space-y-6">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20 text-xs font-semibold uppercase tracking-wide">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              {project.badge}
+            </span>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-100 leading-[1.12]">
+              {project.title}
+            </h1>
+
+            <div class="flex flex-wrap items-center gap-2 text-slate-400 text-sm">
+              <span class="text-emerald-400">{project.category}</span>
+              <span>•</span>
+              <span>Tobago House of Assembly Digital Infrastructure</span>
+            </div>
+
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
+              {project.description}
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href={project.link} target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-400 text-slate-950 font-semibold text-sm hover:bg-emerald-300 transition-all duration-200">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+                View Source Code
+              </a>
+              <a href="/" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-800/80 text-slate-200 border border-slate-700/80 font-semibold text-sm hover:text-emerald-400 hover:border-emerald-400/40 transition-all duration-200 backdrop-blur-md">
+                Back to Portfolio
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Visual Banner -->
+          <div class="relative">
+            <div class="absolute inset-0 bg-gradient-to-br from-emerald-400/20 via-slate-800/30 to-transparent rounded-3xl blur-2xl opacity-30"></div>
+            <div class="relative aspect-square lg:aspect-auto lg:h-[500px] rounded-3xl border border-slate-800 bg-slate-900/60 backdrop-blur-sm overflow-hidden">
+              <div class="h-full w-full flex items-center justify-center p-12 bg-gradient-to-br from-emerald-500/10 via-slate-900/80 to-slate-950">
+                <div class="relative z-10 text-center space-y-6">
+                  <svg class="w-20 h-20 mx-auto text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  <div class="space-y-3">
+                    <p class="text-slate-300 text-sm font-medium uppercase tracking-wide">Government Digital Platform</p>
+                    <h3 class="text-2xl font-bold text-slate-100">THA Venues System</h3>
+                  </div>
+                </div>
+
+                <!-- Decorative elements -->
+                <div class="absolute top-6 right-6 w-24 h-24 bg-emerald-400/10 rounded-full blur-xl"></div>
+                <div class="absolute bottom-8 left-6 p-4 bg-slate-900/80 border border-slate-700 rounded-xl backdrop-blur-sm">
+                  <p class="text-xs text-slate-400">Real-time Availability</p>
+                  <p class="text-emerald-400 text-sm font-semibold">● Live Checking Active</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem Statement -->
+    <section id="details" class="py-24 relative border-t border-slate-800/80 bg-slate-950">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+          <div>
+            <h2 class="text-3xl font-bold tracking-tight text-slate-100 mb-8">Public Sector Digital Transformation</h2>
+            <div class="space-y-6 text-slate-300 leading-relaxed">
+              <p>
+                The Tobago House of Assembly needed to modernize how the community accesses public venue information and booking services. A digital platform replaced manual processes, reducing administrative overhead while improving transparency and accessibility.
+              </p>
+
+              <div class="space-y-3 mt-6">
+                <h3 class="text-xl font-semibold text-slate-100 flex items-center gap-2">
+                  <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m-6 4h6a2 2 0 002-2 2 2 0 00-2-2H9z" />
+                  </svg>
+                  Core Requirements
+                </h3>
+                {features.map((feature) => (
+                  <div class="rounded-2xl border border-slate-800/90 bg-slate-900/40 p-6 hover:border-emerald-400/30 transition-all duration-200">
+                    <div class="flex items-start gap-4">
+                      <div class="w-10 h-10 rounded-xl bg-emerald-400/10 border border-emerald-400/20 text-emerald-400 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={feature.icon} />
+                        </svg>
+                      </div>
+                      <div>
+                        <h4 class="text-base font-semibold text-slate-100 mb-2">{feature.title}</h4>
+                        <p class="text-sm text-slate-300">{feature.desc}</p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div class="mt-8 p-6 rounded-2xl border border-slate-800/80 bg-gradient-to-b from-slate-900/60 to-slate-900/30">
+                <h4 class="text-sm font-semibold text-emerald-400 uppercase tracking-wide mb-3">Public Sector Considerations</h4>
+                <ul class="space-y-2 text-sm text-slate-300">
+                  <li class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span><strong>Compliance:</strong> Public sector governance workflows</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span><strong>Accessibility:</strong> WCAG-compliant interface design</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span><strong>Reliability:</strong> High availability for community access</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Visual Side -->
+          <div class="relative">
+            <div class="absolute inset-0 bg-gradient-to-br from-emerald-400/10 to-transparent rounded-3xl blur-2xl opacity-20"></div>
+            <div class="relative rounded-3xl border border-slate-800 bg-slate-900/60 backdrop-blur-sm p-8">
+              <div class="space-y-4">
+                <div class="flex items-center justify-between text-xs text-slate-400 uppercase tracking-wide mb-6">
+                  <span>Platform Overview</span>
+                  <span class="text-emerald-400">Pilot Deployment</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700">
+                    <svg class="w-6 h-6 text-emerald-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <p class="text-xs text-slate-300">Community Venues</p>
+                  </div>
+                  <div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700">
+                    <svg class="w-6 h-6 text-emerald-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <p class="text-xs text-slate-300">Online Booking</p>
+                  </div>
+                </div>
+
+                <div class="mt-6 pt-6 border-t border-slate-800 space-y-4">
+                  <h3 class="text-sm font-semibold text-slate-100">Tech Stack</h3>
+                  <div class="flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                      <span class="px-3 py-1.5 rounded-lg bg-slate-800/70 border border-slate-700 text-xs text-slate-300 font-medium">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div class="mt-6 p-4 rounded-xl bg-emerald-500/10 border border-emerald-400/20">
+                  <h4 class="text-sm font-semibold text-emerald-400 mb-2">Pilot Program Status</h4>
+                  <p class="text-xs text-slate-300">THA has launched the system for initial user testing and feedback collection. Full-scale rollout pending community response analysis.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Outcomes Grid -->
+    <section class="py-24 relative border-t border-slate-800/80 bg-slate-950">
+      <div class="max-w-7xl mx-auto px-6">
+        <h2 class="text-3xl font-bold tracking-tight text-slate-100 mb-12 text-center">Project Outcomes</h2>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {outcomes.map((outcome, idx) => (
+            <div class="rounded-2xl border border-slate-800/90 bg-slate-900/40 p-6 hover:border-emerald-400/30 transition-all duration-200">
+              <div class="w-12 h-12 rounded-xl bg-emerald-400/10 border border-emerald-400/20 text-emerald-400 flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <h3 class="text-lg font-bold text-slate-100 mb-2">{outcome.label}</h3>
+              <p class="text-sm text-emerald-400 font-medium">{outcome.value}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech Stack Deep Dive -->
+    <section id="stack" class="py-24 relative border-t border-slate-800/80 bg-slate-950">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <!-- Visual -->
+          <div class="relative order-2 lg:order-1">
+            <div class="rounded-3xl border border-slate-800 bg-slate-900/60 backdrop-blur-sm p-12">
+              <div class="space-y-4">
+                <h3 class="text-xl font-bold text-slate-100 mb-6">Architecture Decisions</h3>
+
+                <div class="space-y-4">
+                  <div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700">
+                    <h4 class="text-sm font-semibold text-emerald-400 mb-2 flex items-center gap-2">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                      </svg>
+                      App Router Architecture
+                    </h4>
+                    <p class="text-xs text-slate-300">Full-stack React with nested routes and pre-rendering for optimal performance.</p>
+                  </div>
+
+                  <div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700">
+                    <h4 class="text-sm font-semibold text-emerald-400 mb-2 flex items-center gap-2">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                      </svg>
+                      Type Safety with Drizzle ORM
+                    </h4>
+                    <p class="text-xs text-slate-300">Full TypeScript integration with SQLite schema definition.</p>
+                  </div>
+
+                  <div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700">
+                    <h4 class="text-sm font-semibold text-emerald-400 mb-2 flex items-center gap-2">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                      </svg>
+                      Validation with Zod
+                    </h4>
+                    <p class="text-xs text-slate-300">Runtime validation schemas ensuring data integrity across all forms.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tech Stack -->
+          <div class="space-y-6 order-1 lg:order-2">
+            <h2 class="text-3xl font-bold tracking-tight text-slate-100 mb-8">Technology & Tooling</h2>
+            <div class="space-y-4 text-slate-300 leading-relaxed">
+              <p>
+                Built with modern web technologies and performance-first principles. The stack balances cutting-edge capabilities with practical maintainability for government systems.
+              </p>
+
+              <div class="space-y-3 mt-6">
+                {project.tags.map((tag, idx) => (
+                  <span class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900/60 border border-slate-800 text-sm text-slate-300 hover:border-emerald-400/30 transition-colors">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              <div class="mt-8 p-6 rounded-2xl border border-slate-800/80 bg-gradient-to-b from-slate-900/60 to-slate-900/30">
+                <h4 class="text-sm font-semibold text-emerald-400 uppercase tracking-wide mb-3 flex items-center gap-2">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                  Key Architecture Benefits
+                </h4>
+                <ul class="space-y-2 text-sm text-slate-300">
+                  <li class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span><strong>Performance:</strong> Client-side routing with server-side rendering</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span><strong>Type Safety:</strong> Full TypeScript coverage end-to-end</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span><strong>Validation:</strong> Runtime schema enforcement with Zod</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-24 relative border-t border-slate-800/80 bg-slate-950">
+      <div class="max-w-7xl mx-auto px-6 text-center">
+        <div class="max-w-3xl mx-auto space-y-6">
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-100">Interested in Government Tech?</h2>
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
+            I build accessible, performant digital systems for public sector organizations. Let's discuss how technology can serve your community better.
+          </p>
+
+          <div class="flex flex-wrap items-center justify-center gap-4 pt-4">
+            <a href={project.link} target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-emerald-400 text-slate-950 font-semibold text-sm hover:bg-emerald-300 transition-all duration-200">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+              View Source Code
+            </a>
+            <a href="mailto:JadenNancis@gmail.com" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-slate-800/80 text-slate-200 border border-slate-700/80 font-semibold text-sm hover:text-emerald-400 hover:border-emerald-400/40 transition-all duration-200">
+              Discuss Your Project
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-slate-900 bg-slate-950 text-center text-xs text-slate-500">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p>&copy; {new Date().getFullYear()} Jaden Nancis. All rights reserved.</p>
+        <p class="flex items-center gap-1.5">
+          <span>Crafted with</span>
+          <span class="text-emerald-400">Astro</span>
+          <span>&amp;</span>
+          <span class="text-emerald-400">Tailwind CSS</span>
+        </p>
+      </div>
+    </footer>
+
+  </body>
+</html>
