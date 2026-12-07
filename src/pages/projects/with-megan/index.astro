@@ -1,324 +1,507 @@
 ---
 import { Image } from "astro:assets";
 import "../../../styles/global.css";
+import heroBg from "../../../assets/withmegan-Hero-bg.png";
 
 const project = {
-  title: "With Megan",
-  category: "Community Portals",
-  description:
-    "Dual community initiative portals serving event registration, resource allocation, and hamper distribution tracking. Single deployment with domain routing for seamless user experience.",
-  tags: [
-    "Next.js 15-16",
-    "TypeScript",
-    "Drizzle ORM",
-    "Neon Postgres",
-    "Vercel",
-  ],
-  badge: "Production System",
-  link: "https://github.com/JadenNancis/withmegan.com",
+    title: "With Megan",
+    category: "Community Portals",
+    description:
+        "Dual community initiative portals serving event registration, resource allocation, and hamper distribution tracking. Single deployment with domain routing for seamless user experience.",
+    tags: [
+        "Next.js 15-16",
+        "TypeScript",
+        "Drizzle ORM",
+        "Neon Postgres",
+        "Vercel",
+    ],
+    badge: "Production System",
+    link: "https://github.com/JadenNancis/withmegan.com",
 };
 
 const features = [
-  {
-    icon: "M22 10v6M2 10l10-5 10 5z",
-    title: "Event Registration System",
-    desc: "Streamlined check-in and participant management for large-scale community events."
-  },
-  {
-    icon: "M9 12h6m-6 4h6m-6 4h6a2 2 0 002-2 2 2 0 00-2-2h-6zm6-8H9.001v-.001",
-    title: "Resource Allocation",
-    desc: "Dynamic inventory tracking ensuring optimal resource distribution to community programs."
-  },
-  {
-    icon: "M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12",
-    title: "Hamper Distribution",
-    desc: "Automated tracking of care package assignments and recipient notifications."
-  }
+    {
+        icon: "M22 10v6M2 10l10-5 10 5z",
+        title: "Event Registration System",
+        desc: "Streamlined check-in and participant management for large-scale community events.",
+    },
+    {
+        icon: "M9 12h6m-6 4h6m-6 4h6a2 2 0 002-2 2 2 0 00-2-2h-6zm6-8H9.001v-.001",
+        title: "Resource Allocation",
+        desc: "Dynamic inventory tracking ensuring optimal resource distribution to community programs.",
+    },
+    {
+        icon: "M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12",
+        title: "Hamper Distribution",
+        desc: "Automated tracking of care package assignments and recipient notifications.",
+    },
 ];
-
 ---
 
 <html lang="en" class="scroll-smooth bg-slate-950 text-slate-100 antialiased">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={`With Megan - ${project.category}: Dual community initiative portals for event management and resource tracking.`} />
-    <title>${project.title} | With Megan</title>
-  </head>
-  <body class="min-h-screen bg-slate-950 text-slate-200">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" href="/favicon.ico" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content={`With Megan - ${project.category}: Dual community initiative portals for event management and resource tracking.`}
+        />
+        <title>${project.title} | With Megan</title>
+    </head>
+    <body class="min-h-screen bg-slate-950 text-slate-200">
+        <!-- Navigation -->
+        <header class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-slate-950/80 border-b border-slate-800/80">
+            <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+                <a
+                    href="/"
+                    class="font-bold tracking-tight text-slate-100 text-lg flex items-center gap-2 group"
+                >
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 group-hover:shadow-[0_0_12px_rgba(52,211,153,0.8)] transition-all"></span>
+                    <span>Jaden Nancis</span>
+                </a>
+                <nav class="flex items-center gap-6 sm:gap-8 text-sm font-medium text-slate-400">
+                    <a
+                        href="/"
+                        class="hover:text-emerald-400 transition-colors"
+                    >
+                        Home
+                    </a>
+                    <a
+                        href="#details"
+                        class="hover:text-emerald-400 transition-colors"
+                    >
+                        Case Study
+                    </a>
+                    <a
+                        href="#stack"
+                        class="hover:text-emerald-400 transition-colors"
+                    >
+                        Stack
+                    </a>
+                    <a
+                        href="$"
+                        {project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="hidden sm:inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/25 text-xs font-semibold hover:bg-emerald-400 hover:text-slate-950 transition-all duration-200"
+                    >
+                        View on GitHub
+                    </a>
+                </nav>
+            </div>
+        </header>
 
-    <!-- Navigation -->
-    <header class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-slate-950/80 border-b border-slate-800/80">
-      <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-        <a href="/" class="font-bold tracking-tight text-slate-100 text-lg flex items-center gap-2 group">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 group-hover:shadow-[0_0_12px_rgba(52,211,153,0.8)] transition-all"></span>
-          <span>Jaden Nancis</span>
-        </a>
-        <nav class="flex items-center gap-6 sm:gap-8 text-sm font-medium text-slate-400">
-          <a href="/" class="hover:text-emerald-400 transition-colors">Home</a>
-          <a href="#details" class="hover:text-emerald-400 transition-colors">Case Study</a>
-          <a href="#stack" class="hover:text-emerald-400 transition-colors">Stack</a>
-          <a href=${project.link} target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/25 text-xs font-semibold hover:bg-emerald-400 hover:text-slate-950 transition-all duration-200">
-            View on GitHub
-          </a>
-        </nav>
-      </div>
-    </header>
+        <!-- Project Hero -->
+        <section class="relative min-h-[85vh] flex items-center overflow-hidden pt-32 pb-16">
+            <div class="max-w-7xl mx-auto px-6 w-full py-12">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <!-- Left: Project Banner -->
+                    <div class="relative order-2 lg:order-1">
+                        <div class="absolute inset-0 bg-gradient-to-br from-emerald-400/20 to-transparent rounded-3xl blur-2xl opacity-30"></div>
+                        <div class="relative rounded-3xl border border-slate-800 bg-slate-900/60 backdrop-blur-sm overflow-hidden">
+                            <div class="aspect-video bg-gradient-to-br from-emerald-500/20 via-slate-900/80 to-slate-950 flex items-center justify-center p-12">
+                                <div class="text-center space-y-4">
+                                    <svg
+                                        class="w-16 h-16 mx-auto text-emerald-400"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                    >
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            stroke-width="1.5"
+                                            d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-8c0-.656.166-1.262.457-1.79"
+                                        />
+                                        <path
+                                            stroke-linecap="round"
+                                            stroke-linejoin="round"
+                                            stroke-width="1.5"
+                                            d="M12 14l9-5-9-5-9 5 9 5z"
+                                        />
+                                    </svg>
+                                    <p class="text-slate-300 text-sm font-medium">
+                                        Dual Portal Architecture
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-    <!-- Project Hero -->
-    <section class="relative min-h-[85vh] flex items-center overflow-hidden pt-32 pb-16">
-      <div class="max-w-7xl mx-auto px-6 w-full py-12">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <!-- Left: Project Banner -->
-          <div class="relative order-2 lg:order-1">
-            <div class="absolute inset-0 bg-gradient-to-br from-emerald-400/20 to-transparent rounded-3xl blur-2xl opacity-30"></div>
-            <div class="relative rounded-3xl border border-slate-800 bg-slate-900/60 backdrop-blur-sm overflow-hidden">
-              <div class="aspect-video bg-gradient-to-br from-emerald-500/20 via-slate-900/80 to-slate-950 flex items-center justify-center p-12">
-                <div class="text-center space-y-4">
-                  <svg class="w-16 h-16 mx-auto text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-8c0-.656.166-1.262.457-1.79" />
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14l9-5-9-5-9 5 9 5z" />
-                  </svg>
-                  <p class="text-slate-300 text-sm font-medium">Dual Portal Architecture</p>
+                    <!-- Right: Project Info -->
+                    <div class="order-1 lg:order-2 space-y-6">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20 text-xs font-semibold uppercase tracking-wide">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            {project.badge}
+                        </span>
+
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-100 leading-[1.12]">
+                            {project.title}
+                        </h1>
+
+                        <div class="flex flex-wrap items-center gap-2 text-slate-400 text-sm">
+                            <span class="text-emerald-400">
+                                {project.category}
+                            </span>
+                            <span>•</span>
+                            <span>Community Technology Initiative</span>
+                        </div>
+
+                        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
+                            {project.description}
+                        </p>
+
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <a
+                                href={project.link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-400 text-slate-950 font-semibold text-sm hover:bg-emerald-300 transition-all duration-200"
+                            >
+                                <svg
+                                    class="w-4 h-4"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        stroke-width="2"
+                                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                                    />
+                                </svg>
+                                View Source Code
+                            </a>
+                            <a
+                                href="/"
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-800/80 text-slate-200 border border-slate-700/80 font-semibold text-sm hover:text-emerald-400 hover:border-emerald-400/40 transition-all duration-200 backdrop-blur-md"
+                            >
+                                Back to Portfolio
+                            </a>
+                        </div>
+                    </div>
                 </div>
-              </div>
             </div>
-          </div>
+        </section>
 
-          <!-- Right: Project Info -->
-          <div class="order-1 lg:order-2 space-y-6">
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-400/10 text-emerald-400 border border-emerald-400/20 text-xs font-semibold uppercase tracking-wide">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-              {project.badge}
-            </span>
+        <!-- Problem Statement -->
+        <section class="py-24 relative border-t border-slate-800/80 bg-slate-950">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+                    <div>
+                        <h2 class="text-3xl font-bold tracking-tight text-slate-100 mb-8">
+                            The Challenge
+                        </h2>
+                        <div class="space-y-6 text-slate-300 leading-relaxed">
+                            <p>
+                                Community initiatives needed robust digital
+                                infrastructure to scale operations while
+                                maintaining accessibility and ease of use. Two
+                                distinct programs—back-to-school supplies and
+                                market day logistics—required unified systems
+                                architecture despite different user flows.
+                            </p>
+                            <p class="font-medium text-slate-100">
+                                Key objectives:
+                            </p>
+                            <ul class="space-y-3">
+                                <li class="flex items-start gap-3">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 flex-shrink-0"></span>
+                                    <span>
+                                        <strong>Event registration:</strong>{" "}
+                                        High-volume check-in processes for
+                                        participants and volunteers
+                                    </span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 flex-shrink-0"></span>
+                                    <span>
+                                        <strong>Resource allocation:</strong>{" "}
+                                        Real-time inventory tracking for
+                                        community materials
+                                    </span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 flex-shrink-0"></span>
+                                    <span>
+                                        <strong>Hamper distribution:</strong>{" "}
+                                        Automated assignment and notification
+                                        workflows
+                                    </span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
 
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-100 leading-[1.12]">
-              {project.title}
-            </h1>
-
-            <div class="flex flex-wrap items-center gap-2 text-slate-400 text-sm">
-              <span class="text-emerald-400">{project.category}</span>
-              <span>•</span>
-              <span>Community Technology Initiative</span>
-            </div>
-
-            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl">
-              {project.description}
-            </p>
-
-            <div class="flex flex-wrap items-center gap-4 pt-2">
-              <a href={project.link} target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-400 text-slate-950 font-semibold text-sm hover:bg-emerald-300 transition-all duration-200">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                </svg>
-                View Source Code
-              </a>
-              <a href="/" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-800/80 text-slate-200 border border-slate-700/80 font-semibold text-sm hover:text-emerald-400 hover:border-emerald-400/40 transition-all duration-200 backdrop-blur-md">
-                Back to Portfolio
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Problem Statement -->
-    <section class="py-24 relative border-t border-slate-800/80 bg-slate-950">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-          <div>
-            <h2 class="text-3xl font-bold tracking-tight text-slate-100 mb-8">The Challenge</h2>
-            <div class="space-y-6 text-slate-300 leading-relaxed">
-              <p>
-                Community initiatives needed robust digital infrastructure to scale operations while maintaining accessibility and ease of use. Two distinct programs—back-to-school supplies and market day logistics—required unified systems architecture despite different user flows.
-              </p>
-              <p class="font-medium text-slate-100">
-                Key objectives:
-              </p>
-              <ul class="space-y-3">
-                <li class="flex items-start gap-3">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 flex-shrink-0"></span>
-                  <span><strong>Event registration:</strong> High-volume check-in processes for participants and volunteers</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 flex-shrink-0"></span>
-                  <span><strong>Resource allocation:</strong> Real-time inventory tracking for community materials</span>
-                </li>
-                <li class="flex items-start gap-3">
-                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 flex-shrink-0"></span>
-                  <span><strong>Hamper distribution:</strong> Automated assignment and notification workflows</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="space-y-4">
-            <h3 class="text-xl font-semibold text-slate-100 mb-4">Solution Architecture</h3>
-            {features.map((feature, idx) => (
-              <div class="rounded-2xl border border-slate-800/90 bg-slate-900/40 p-6 hover:border-emerald-400/30 transition-all duration-200">
-                <div class="flex items-start gap-4">
-                  <div class="w-10 h-10 rounded-xl bg-emerald-400/10 border border-emerald-400/20 text-emerald-400 flex items-center justify-center flex-shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={feature.icon} />
-                    </svg>
-                  </div>
-                  <div>
-                    <h4 class="text-base font-semibold text-slate-100 mb-2">{feature.title}</h4>
-                    <p class="text-sm text-slate-300">{feature.desc}</p>
-                  </div>
+                    <div class="space-y-4">
+                        <h3 class="text-xl font-semibold text-slate-100 mb-4">
+                            Solution Architecture
+                        </h3>
+                        {features.map((feature, idx) => (
+                            <div class="rounded-2xl border border-slate-800/90 bg-slate-900/40 p-6 hover:border-emerald-400/30 transition-all duration-200">
+                                <div class="flex items-start gap-4">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-400/10 border border-emerald-400/20 text-emerald-400 flex items-center justify-center flex-shrink-0">
+                                        <svg
+                                            class="w-5 h-5"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                stroke-width="2"
+                                                d={feature.icon}
+                                            />
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-base font-semibold text-slate-100 mb-2">
+                                            {feature.title}
+                                        </h4>
+                                        <p class="text-sm text-slate-300">
+                                            {feature.desc}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
+            </div>
+        </section>
 
-    <!-- Tech Stack -->
-    <section id="stack" class="py-24 relative border-t border-slate-800/80 bg-slate-950">
-      <div class="max-w-7xl mx-auto px-6">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <h2 class="text-3xl font-bold tracking-tight text-slate-100 mb-8">Technical Implementation</h2>
-            <div class="space-y-6 text-slate-300 leading-relaxed">
-              <p>
-                Built with performance and scalability as core principles. The architecture leverages modern tooling while maintaining simplicity for long-term maintainability.
-              </p>
+        <!-- Tech Stack -->
+        <section
+            id="stack"
+            class="py-24 relative border-t border-slate-800/80 bg-slate-950"
+        >
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h2 class="text-3xl font-bold tracking-tight text-slate-100 mb-8">
+                            Technical Implementation
+                        </h2>
+                        <div class="space-y-6 text-slate-300 leading-relaxed">
+                            <p>
+                                Built with performance and scalability as core
+                                principles. The architecture leverages modern
+                                tooling while maintaining simplicity for
+                                long-term maintainability.
+                            </p>
 
-              <div class="space-y-4">
-                <h3 class="text-xl font-semibold text-slate-100">Architecture Decisions</h3>
-                <p class="text-slate-400">
-                  Single deployment with domain routing enables cost-efficient scaling while providing distinct user experiences for each program. The shared codebase reduces maintenance overhead while custom components handle unique business logic.
+                            <div class="space-y-4">
+                                <h3 class="text-xl font-semibold text-slate-100">
+                                    Architecture Decisions
+                                </h3>
+                                <p class="text-slate-400">
+                                    Single deployment with domain routing
+                                    enables cost-efficient scaling while
+                                    providing distinct user experiences for each
+                                    program. The shared codebase reduces
+                                    maintenance overhead while custom components
+                                    handle unique business logic.
+                                </p>
+                            </div>
+
+                            <div class="space-y-3 mt-6">
+                                <h3 class="text-xl font-semibold text-slate-100">
+                                    Technology Stack
+                                </h3>
+                                {project.tags.map((tag, idx) => (
+                                    <span class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900/60 border border-slate-800 text-sm text-slate-300 hover:border-emerald-400/30 transition-colors">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                        {tag}
+                                    </span>
+                                ))}
+                            </div>
+
+                            <div class="mt-8 p-6 rounded-2xl border border-slate-800/80 bg-gradient-to-b from-slate-900/60 to-slate-900/30">
+                                <h4 class="text-sm font-semibold text-emerald-400 uppercase tracking-wide mb-3">
+                                    Key Outcomes
+                                </h4>
+                                <ul class="space-y-2 text-sm text-slate-300">
+                                    <li class="flex items-center gap-2">
+                                        <svg
+                                            class="w-5 h-5 text-emerald-400 flex-shrink-0"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                stroke-width="2"
+                                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                                            />
+                                        </svg>
+                                        <span>
+                                            <strong>Scalable:</strong> Handled
+                                            high-volume event registrations
+                                        </span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <svg
+                                            class="w-5 h-5 text-emerald-400 flex-shrink-0"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                stroke-width="2"
+                                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                                            />
+                                        </svg>
+                                        <span>
+                                            <strong>Type-safe:</strong> Full
+                                            TypeScript coverage with Drizzle ORM
+                                        </span>
+                                    </li>
+                                    <li class="flex items-center gap-2">
+                                        <svg
+                                            class="w-5 h-5 text-emerald-400 flex-shrink-0"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <path
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                stroke-width="2"
+                                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                                            />
+                                        </svg>
+                                        <span>
+                                            <strong>Deployed:</strong>{" "}
+                                            Production-ready on Vercel with
+                                            custom domains
+                                        </span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual Side -->
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-b from-emerald-400/10 to-transparent rounded-3xl blur-2xl opacity-20"></div>
+                        <div class="relative rounded-3xl border border-slate-800 bg-slate-900/60 backdrop-blur-sm p-12">
+                            <div class="space-y-4">
+                                <div class="flex items-center gap-3 text-xs text-slate-400 uppercase tracking-wide">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                    Next.js 15/16 • Vercel Deployment
+                                </div>
+
+                                {/* Mock UI showing app structure */}
+                                <div class="space-y-3">
+                                    <div class="flex items-center gap-2 text-sm text-slate-500">
+                                        <span class="w-2 h-2 rounded-full bg-slate-600"></span>
+                                        Event Registration Portal
+                                    </div>
+                                    <div class="h-4 bg-slate-800 rounded w-3/4"></div>
+
+                                    <div class="flex items-center gap-2 text-sm text-slate-500">
+                                        <span class="w-2 h-2 rounded-full bg-slate-600"></span>
+                                        Resource Management Dashboard
+                                    </div>
+                                    <div class="h-4 bg-slate-800 rounded w-full"></div>
+
+                                    <div class="flex items-center gap-2 text-sm text-slate-500">
+                                        <span class="w-2 h-2 rounded-full bg-slate-600"></span>
+                                        Hamper Assignment System
+                                    </div>
+                                    <div class="h-4 bg-slate-800 rounded w-2/3"></div>
+
+                                    <div class="flex items-center gap-2 text-sm text-slate-500">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                        Single Deployment, Multiple Domains
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-8 pt-6 border-t border-slate-800 space-y-4">
+                                <h3 class="text-sm font-semibold text-slate-100">
+                                    Core Technologies
+                                </h3>
+                                <div class="flex flex-wrap gap-2">
+                                    {project.tags.map((tag) => (
+                                        <span class="px-3 py-1.5 rounded-lg bg-slate-800/70 border border-slate-700 text-xs text-slate-300">
+                                            {tag}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="py-24 relative border-t border-slate-800/80 bg-slate-950">
+            <div class="max-w-7xl mx-auto px-6 text-center">
+                <div class="max-w-3xl mx-auto space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-100">
+                        Interested in similar solutions?
+                    </h2>
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
+                        I build production-ready digital platforms with
+                        enterprise-grade reliability. Let's discuss your project
+                        requirements.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center gap-4 pt-4">
+                        <a
+                            href={project.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-emerald-400 text-slate-950 font-semibold text-sm hover:bg-emerald-300 transition-all duration-200"
+                        >
+                            <svg
+                                class="w-5 h-5"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                            >
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                                />
+                            </svg>
+                            View Source Code
+                        </a>
+                        <a
+                            href="mailto:JadenNancis@gmail.com"
+                            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-slate-800/80 text-slate-200 border border-slate-700/80 font-semibold text-sm hover:text-emerald-400 hover:border-emerald-400/40 transition-all duration-200"
+                        >
+                            Discuss Your Project
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-12 border-t border-slate-900 bg-slate-950 text-center text-xs text-slate-500">
+            <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p>
+                    &copy; {new Date().getFullYear()} Jaden Nancis. All rights
+                    reserved.
                 </p>
-              </div>
-
-              <div class="space-y-3 mt-6">
-                <h3 class="text-xl font-semibold text-slate-100">Technology Stack</h3>
-                {project.tags.map((tag, idx) => (
-                  <span class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900/60 border border-slate-800 text-sm text-slate-300 hover:border-emerald-400/30 transition-colors">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                    {tag}
-                  </span>
-                ))}
-              </div>
-
-              <div class="mt-8 p-6 rounded-2xl border border-slate-800/80 bg-gradient-to-b from-slate-900/60 to-slate-900/30">
-                <h4 class="text-sm font-semibold text-emerald-400 uppercase tracking-wide mb-3">Key Outcomes</h4>
-                <ul class="space-y-2 text-sm text-slate-300">
-                  <li class="flex items-center gap-2">
-                    <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span><strong>Scalable:</strong> Handled high-volume event registrations</span>
-                  </li>
-                  <li class="flex items-center gap-2">
-                    <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span><strong>Type-safe:</strong> Full TypeScript coverage with Drizzle ORM</span>
-                  </li>
-                  <li class="flex items-center gap-2">
-                    <svg class="w-5 h-5 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span><strong>Deployed:</strong> Production-ready on Vercel with custom domains</span>
-                  </li>
-                </ul>
-              </div>
+                <p class="flex items-center gap-1.5">
+                    <span>Crafted with</span>
+                    <span class="text-emerald-400">Astro</span>
+                    <span>&amp;</span>
+                    <span class="text-emerald-400">Tailwind CSS</span>
+                </p>
             </div>
-          </div>
-
-          <!-- Visual Side -->
-          <div class="relative">
-            <div class="absolute inset-0 bg-gradient-to-b from-emerald-400/10 to-transparent rounded-3xl blur-2xl opacity-20"></div>
-            <div class="relative rounded-3xl border border-slate-800 bg-slate-900/60 backdrop-blur-sm p-12">
-              <div class="space-y-4">
-                <div class="flex items-center gap-3 text-xs text-slate-400 uppercase tracking-wide">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                  Next.js 15/16 • Vercel Deployment
-                </div>
-
-                {/* Mock UI showing app structure */}
-                <div class="space-y-3">
-                  <div class="flex items-center gap-2 text-sm text-slate-500">
-                    <span class="w-2 h-2 rounded-full bg-slate-600"></span>
-                    Event Registration Portal
-                  </div>
-                  <div class="h-4 bg-slate-800 rounded w-3/4"></div>
-
-                  <div class="flex items-center gap-2 text-sm text-slate-500">
-                    <span class="w-2 h-2 rounded-full bg-slate-600"></span>
-                    Resource Management Dashboard
-                  </div>
-                  <div class="h-4 bg-slate-800 rounded w-full"></div>
-
-                  <div class="flex items-center gap-2 text-sm text-slate-500">
-                    <span class="w-2 h-2 rounded-full bg-slate-600"></span>
-                    Hamper Assignment System
-                  </div>
-                  <div class="h-4 bg-slate-800 rounded w-2/3"></div>
-
-                  <div class="flex items-center gap-2 text-sm text-slate-500">
-                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                    Single Deployment, Multiple Domains
-                  </div>
-                </div>
-              </div>
-
-              <div class="mt-8 pt-6 border-t border-slate-800 space-y-4">
-                <h3 class="text-sm font-semibold text-slate-100">Core Technologies</h3>
-                <div class="flex flex-wrap gap-2">
-                  {project.tags.map((tag) => (
-                    <span class="px-3 py-1.5 rounded-lg bg-slate-800/70 border border-slate-700 text-xs text-slate-300">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="py-24 relative border-t border-slate-800/80 bg-slate-950">
-      <div class="max-w-7xl mx-auto px-6 text-center">
-        <div class="max-w-3xl mx-auto space-y-6">
-          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-100">Interested in similar solutions?</h2>
-          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
-            I build production-ready digital platforms with enterprise-grade reliability. Let's discuss your project requirements.
-          </p>
-
-          <div class="flex flex-wrap items-center justify-center gap-4 pt-4">
-            <a href={project.link} target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-emerald-400 text-slate-950 font-semibold text-sm hover:bg-emerald-300 transition-all duration-200">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-              View Source Code
-            </a>
-            <a href="mailto:JadenNancis@gmail.com" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl bg-slate-800/80 text-slate-200 border border-slate-700/80 font-semibold text-sm hover:text-emerald-400 hover:border-emerald-400/40 transition-all duration-200">
-              Discuss Your Project
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="py-12 border-t border-slate-900 bg-slate-950 text-center text-xs text-slate-500">
-      <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p>&copy; {new Date().getFullYear()} Jaden Nancis. All rights reserved.</p>
-        <p class="flex items-center gap-1.5">
-          <span>Crafted with</span>
-          <span class="text-emerald-400">Astro</span>
-          <span>&amp;</span>
-          <span class="text-emerald-400">Tailwind CSS</span>
-        </p>
-      </div>
-    </footer>
-
-  </body>
+        </footer>
+    </body>
 </html>
